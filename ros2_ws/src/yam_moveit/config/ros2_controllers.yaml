@@ -1,0 +1,101 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 250
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    right_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    right_hand_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    left_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    left_hand_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+right_arm_controller:
+  ros__parameters:
+    joints:
+    - right_joint1
+    - right_joint2
+    - right_joint3
+    - right_joint4
+    - right_joint5
+    - right_joint6
+    command_interfaces:
+    - position
+    state_interfaces:
+    - position
+    - velocity
+    allow_nonzero_velocity_at_trajectory_end: false
+right_hand_controller:
+  ros__parameters:
+    joints:
+    - r_thumb_cmc_flex
+    - r_thumb_cmc_abd
+    - r_thumb_mcp
+    - r_thumb_ip
+    - r_index_finger_mcp_flex
+    - r_index_finger_mcp_abd
+    - r_index_finger_pip
+    - r_index_finger_dip
+    - r_middle_finger_mcp_flex
+    - r_middle_finger_mcp_abd
+    - r_middle_finger_pip
+    - r_middle_finger_dip
+    - r_ring_finger_mcp_flex
+    - r_ring_finger_mcp_abd
+    - r_ring_finger_pip
+    - r_ring_finger_dip
+    - r_pinky_mcp_flex
+    - r_pinky_mcp_abd
+    - r_pinky_pip
+    - r_pinky_dip
+    command_interfaces:
+    - position
+    state_interfaces:
+    - position
+    - velocity
+    allow_nonzero_velocity_at_trajectory_end: false
+left_arm_controller:
+  ros__parameters:
+    joints:
+    - left_joint1
+    - left_joint2
+    - left_joint3
+    - left_joint4
+    - left_joint5
+    - left_joint6
+    command_interfaces:
+    - position
+    state_interfaces:
+    - position
+    - velocity
+    allow_nonzero_velocity_at_trajectory_end: false
+left_hand_controller:
+  ros__parameters:
+    joints:
+    - l_thumb_cmc_flex
+    - l_thumb_cmc_abd
+    - l_thumb_mcp
+    - l_thumb_ip
+    - l_index_finger_mcp_flex
+    - l_index_finger_mcp_abd
+    - l_index_finger_pip
+    - l_index_finger_dip
+    - l_middle_finger_mcp_flex
+    - l_middle_finger_mcp_abd
+    - l_middle_finger_pip
+    - l_middle_finger_dip
+    - l_ring_finger_mcp_flex
+    - l_ring_finger_mcp_abd
+    - l_ring_finger_pip
+    - l_ring_finger_dip
+    - l_pinky_mcp_flex
+    - l_pinky_mcp_abd
+    - l_pinky_pip
+    - l_pinky_dip
+    command_interfaces:
+    - position
+    state_interfaces:
+    - position
+    - velocity
+    allow_nonzero_velocity_at_trajectory_end: false

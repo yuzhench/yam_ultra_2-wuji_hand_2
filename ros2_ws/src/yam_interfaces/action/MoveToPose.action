@@ -1,0 +1,22 @@
+# Move one arm's tool to a 6-D pose and stop there. Speed, acceleration and jerk are always limited.
+#   "move_fast"      all joints start and stop together: shortest time, the tool draws a curve that depends on the two poses
+#   "move_straight"  the tool moves on a straight line and turns evenly
+#   "move_avoid"     searches a way around both arms, both hands, the table and added objects (default)
+string arm                           # "right" or "left"
+geometry_msgs/PoseStamped target     # frame_id may be any TF frame; empty = "world"
+string tool                          # "palm" (default) or "flange" (joint 6)
+string method
+bool ignore_collisions               # only for "move_fast" and "move_straight": move even if something is in the way.
+                                     # false (default): such a motion is refused, nothing moves
+float64[] max_velocity               # rad/s, one number or one per joint; empty = 1.0
+float64[] max_acceleration           # rad/s^2, one number or one per joint; empty = 3.0
+float64 max_hand_speed               # m/s, 0 = no extra limit
+bool plan_only                       # true: return the trajectory without moving
+---
+bool success
+string message
+float64 planning_time                # s
+float64 duration                     # s
+trajectory_msgs/JointTrajectory trajectory
+---
+string stage                         # "planning" or "moving"

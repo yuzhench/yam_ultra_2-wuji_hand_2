@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>yam_moveit</name><version>0.1.0</version><description>Two YAM Ultra 2 arms with Wuji Hand 2.2: model, MoveIt 2 configuration, move-to-pose</description>
+  <maintainer email="none@example.com">lab</maintainer><license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend><buildtool_depend>ament_cmake_python</buildtool_depend>
+  <exec_depend>yam_interfaces</exec_depend><exec_depend>moveit</exec_depend><exec_depend>ros2_controllers</exec_depend><exec_depend>robot_state_publisher</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

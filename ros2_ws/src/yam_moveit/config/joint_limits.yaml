@@ -1,0 +1,367 @@
+default_velocity_scaling_factor: 0.3
+default_acceleration_scaling_factor: 0.3
+joint_limits:
+  right_joint1:
+    has_velocity_limits: true
+    max_velocity: 1.5
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+    has_jerk_limits: true
+    max_jerk: 80.0
+  right_joint2:
+    has_velocity_limits: true
+    max_velocity: 1.5
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+    has_jerk_limits: true
+    max_jerk: 80.0
+  right_joint3:
+    has_velocity_limits: true
+    max_velocity: 1.5
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+    has_jerk_limits: true
+    max_jerk: 80.0
+  right_joint4:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 10.0
+    has_jerk_limits: true
+    max_jerk: 120.0
+  right_joint5:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 10.0
+    has_jerk_limits: true
+    max_jerk: 120.0
+  right_joint6:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 10.0
+    has_jerk_limits: true
+    max_jerk: 120.0
+  r_thumb_cmc_flex:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_thumb_cmc_abd:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_thumb_mcp:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_thumb_ip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_index_finger_mcp_flex:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_index_finger_mcp_abd:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_index_finger_pip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_index_finger_dip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_middle_finger_mcp_flex:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_middle_finger_mcp_abd:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_middle_finger_pip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_middle_finger_dip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_ring_finger_mcp_flex:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_ring_finger_mcp_abd:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_ring_finger_pip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_ring_finger_dip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_pinky_mcp_flex:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_pinky_mcp_abd:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_pinky_pip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  r_pinky_dip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  left_joint1:
+    has_velocity_limits: true
+    max_velocity: 1.5
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+    has_jerk_limits: true
+    max_jerk: 80.0
+  left_joint2:
+    has_velocity_limits: true
+    max_velocity: 1.5
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+    has_jerk_limits: true
+    max_jerk: 80.0
+  left_joint3:
+    has_velocity_limits: true
+    max_velocity: 1.5
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+    has_jerk_limits: true
+    max_jerk: 80.0
+  left_joint4:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 10.0
+    has_jerk_limits: true
+    max_jerk: 120.0
+  left_joint5:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 10.0
+    has_jerk_limits: true
+    max_jerk: 120.0
+  left_joint6:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 10.0
+    has_jerk_limits: true
+    max_jerk: 120.0
+  l_thumb_cmc_flex:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_thumb_cmc_abd:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_thumb_mcp:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_thumb_ip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_index_finger_mcp_flex:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_index_finger_mcp_abd:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_index_finger_pip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_index_finger_dip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_middle_finger_mcp_flex:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_middle_finger_mcp_abd:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_middle_finger_pip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_middle_finger_dip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_ring_finger_mcp_flex:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_ring_finger_mcp_abd:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_ring_finger_pip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_ring_finger_dip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_pinky_mcp_flex:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_pinky_mcp_abd:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_pinky_pip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0
+  l_pinky_dip:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 40.0
+    has_jerk_limits: true
+    max_jerk: 800.0

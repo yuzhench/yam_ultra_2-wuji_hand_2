@@ -1,0 +1,2073 @@
+{
+  "oversized_nut_checks": [
+    {
+      "index": 0,
+      "fit_target_AF_mm": 8.4,
+      "fit_target_thickness_mm": 4.8,
+      "30deg_rotation_blocking_mm3": 0.35020003561937835
+    },
+    {
+      "index": 1,
+      "fit_target_AF_mm": 8.4,
+      "fit_target_thickness_mm": 4.8,
+      "30deg_rotation_blocking_mm3": 0.3502000356194061
+    },
+    {
+      "index": 2,
+      "fit_target_AF_mm": 8.4,
+      "fit_target_thickness_mm": 4.8,
+      "30deg_rotation_blocking_mm3": 0.35020003561939755
+    },
+    {
+      "index": 3,
+      "fit_target_AF_mm": 8.4,
+      "fit_target_thickness_mm": 4.8,
+      "30deg_rotation_blocking_mm3": 0.3502000356194847
+    },
+    {
+      "index": 4,
+      "fit_target_AF_mm": 10.6,
+      "fit_target_thickness_mm": 5.8,
+      "30deg_rotation_blocking_mm3": 1.1149924954661858
+    },
+    {
+      "index": 5,
+      "fit_target_AF_mm": 10.6,
+      "fit_target_thickness_mm": 5.8,
+      "30deg_rotation_blocking_mm3": 1.1149924954661803
+    },
+    {
+      "index": 6,
+      "fit_target_AF_mm": 10.6,
+      "fit_target_thickness_mm": 5.8,
+      "30deg_rotation_blocking_mm3": 1.1149924954661694
+    },
+    {
+      "index": 7,
+      "fit_target_AF_mm": 10.6,
+      "fit_target_thickness_mm": 5.8,
+      "30deg_rotation_blocking_mm3": 1.114992495466183
+    }
+  ],
+  "version": "0.8",
+  "checks": [
+    {
+      "name": "base/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "cap/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "base/housing",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "base/rotor",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "cap/rotor",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M30/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M30/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M30/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M30/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M31/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M31/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M31/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M31/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M32/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M32/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M32/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M32/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M33/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M33/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M33/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M33/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M34/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M34/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M34/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M34/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M35/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M35/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M35/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M35/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M50/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M50/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M50/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M50/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M51/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M51/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M51/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M51/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M52/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M52/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M52/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M52/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M53/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M53/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M53/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M53/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M60/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M60/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M60/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M60/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M61/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M61/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M61/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M61/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M62/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M62/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M62/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M62/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M63/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M63/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M63/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M63/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut0/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut0/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut0/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut0/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut1/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut1/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut1/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut1/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut2/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut2/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut2/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut2/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut3/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut3/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut3/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut3/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut4/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut4/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut4/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut4/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut5/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut5/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut5/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut5/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut6/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut6/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut6/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut6/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut7/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut7/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut7/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "nut7/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 0/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt0/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt0/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt0/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt0/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt0/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt0/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt0/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt0/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 1/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt1/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt1/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt1/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt1/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt1/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt1/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt1/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt1/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 2/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt2/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt2/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt2/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt2/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt2/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt2/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt2/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt2/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 3/4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 3/5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 3/6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 3/7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 3/8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 3/9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 3/10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 3/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 3/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 3/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt3/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt3/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt3/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt3/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt3/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt3/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt3/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt3/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 4/5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 4/6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 4/7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 4/8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 4/9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 4/10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 4/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 4/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 4/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt4/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt4/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt4/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt4/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt4/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt4/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt4/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt4/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 5/6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 5/7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 5/8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 5/9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 5/10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 5/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 5/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 5/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt5/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt5/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt5/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt5/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt5/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt5/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt5/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt5/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 6/7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 6/8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 6/9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 6/10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 6/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 6/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 6/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt6/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt6/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt6/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt6/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt6/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt6/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt6/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt6/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 7/8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 7/9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 7/10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 7/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 7/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 7/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt7/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt7/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt7/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt7/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt7/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt7/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt7/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt7/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 8/9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 8/10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 8/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 8/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 8/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt8/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt8/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt8/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt8/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt8/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt8/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt8/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt8/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 9/10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 9/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 9/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 9/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt9/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt9/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt9/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt9/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt9/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt9/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt9/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt9/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 10/11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 10/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 10/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt10/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt10/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt10/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt10/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt10/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt10/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt10/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt10/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 11/12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 11/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt11/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt11/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt11/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt11/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt11/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt11/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt11/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt11/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt pair 12/13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt12/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt12/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt12/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt12/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt12/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt12/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt12/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt12/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt13/nut0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt13/nut1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt13/nut2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt13/nut3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt13/nut4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt13/nut5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt13/nut6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "bolt13/nut7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M5 nut0 rear insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M5 nut0 rear insertion/motor envelope",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M5 nut1 rear insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M5 nut1 rear insertion/motor envelope",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M5 nut2 rear insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M5 nut2 rear insertion/motor envelope",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M5 nut3 rear insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M5 nut3 rear insertion/motor envelope",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut0 bench underside insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut0 bench underside insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut0 bench underside insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut1 bench underside insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut1 bench underside insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut1 bench underside insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut2 bench underside insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut2 bench underside insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut2 bench underside insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut3 bench underside insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut3 bench underside insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M6 nut3 bench underside insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M30 head insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M31 head insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M32 head insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M33 head insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M34 head insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M35 head insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M50 head insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M50 head insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M50 head insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M51 head insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M51 head insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M51 head insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M52 head insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M52 head insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M52 head insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M53 head insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M53 head insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M53 head insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M60 head insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M60 head insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M60 head insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M61 head insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M61 head insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M61 head insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M62 head insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M62 head insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M62 head insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M63 head insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M63 head insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "M63 head insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0/bolt13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0 insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut0 insertion/motor",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1/bolt13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1 insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut1 insertion/motor",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2/bolt13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2 insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut2 insertion/motor",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3/bolt13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3 insertion/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut3 insertion/motor",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4/bolt13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4 insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4 insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut4 insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5/bolt13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5 insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5 insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut5 insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6/bolt13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6 insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6 insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut6 insertion/adapter",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/base",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt0",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt1",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt2",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt3",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt4",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt5",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt6",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt7",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt8",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt9",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt10",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt11",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt12",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7/bolt13",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7 insertion/cap",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7 insertion/X",
+      "overlap_mm3": 0
+    },
+    {
+      "name": "oversize nut7 insertion/adapter",
+      "overlap_mm3": 0
+    }
+  ],
+  "clearance_mm": {
+    "M6_nut_bottom_to_base_relief_floor": 7.2,
+    "cap_to_main_base_face": 5.0,
+    "M6_bolt_tip_above_main_base_face": 1.8,
+    "M6_bolt_tip_to_base_relief_floor": 5.6,
+    "M6_pocket_roof_to_X_seat": 4.6,
+    "M5_pocket_roof_to_post_top": 8.8
+  },
+  "assembly_order": "M6 nuts installed with cap separate. M3 base screws secured before cap. M5 nuts inserted from rear outside motor envelope.",
+  "limits": "Nominal hardware geometry only. Complete hand, tool handles, actual motor fittings, print tolerances and strength not verified."
+}

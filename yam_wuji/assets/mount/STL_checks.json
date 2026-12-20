@@ -1,0 +1,40 @@
+[
+  {
+    "file": "YAM_Base_v08_5mm_Posts.stl",
+    "units": "mm (select millimeters on STL import)",
+    "dimensions_mm": [
+      80.0,
+      80.0,
+      24.0
+    ],
+    "triangles": 23304,
+    "watertight": true,
+    "consistent_winding": true,
+    "single_component": true,
+    "volume_error_fraction": 9.03607406959748e-07,
+    "removed_degenerate_faces": 0,
+    "removed_duplicate_faces": 0,
+    "filled_tiny_triangle_area_mm2": 0.0,
+    "orientation": "Collar down, four posts upwards; support required under plate",
+    "limitations": "Mesh validity only; fit, cable clearance and load capacity remain unverified."
+  },
+  {
+    "file": "Wuji_Cap_v08_M5.stl",
+    "units": "mm (select millimeters on STL import)",
+    "dimensions_mm": [
+      80.0,
+      80.0,
+      15.999999899999999
+    ],
+    "triangles": 11506,
+    "watertight": true,
+    "consistent_winding": true,
+    "single_component": true,
+    "volume_error_fraction": 0.00011177404825163242,
+    "removed_degenerate_faces": 8,
+    "removed_duplicate_faces": 0,
+    "filled_tiny_triangle_area_mm2": 8.491224434692413e-08,
+    "orientation": "Underside nut pockets down, X recess upwards",
+    "limitations": "Mesh validity only; fit, cable clearance and load capacity remain unverified."
+  }
+]

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(yam_moveit)
+find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+ament_python_install_package(${PROJECT_NAME})
+install(DIRECTORY config launch urdf meshes DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/move_to_pose.py scripts/generate_model.py scripts/test_move_to_pose.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

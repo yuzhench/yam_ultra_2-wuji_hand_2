@@ -1,0 +1,19 @@
+# Only the robot code is published; everything else in this folder stays local.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/ros2_ws/
+!/yam_wuji/
+
+__pycache__/
+*.pyc
+*.log
+MUJOCO_LOG.TXT
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+ros2_ws/src/yam_moveit/meshes/
+yam_wuji/control/
+yam_wuji/config/*.bak.json
+yam_wuji/handeye/config*.json
