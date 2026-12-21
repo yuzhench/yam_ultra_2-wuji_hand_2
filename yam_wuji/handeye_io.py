@@ -66,15 +66,15 @@ class RealSenseColor(threading.Thread):
         for d in rs.context().query_devices():
             found[d.get_info(rs.camera_info.serial_number)] = (d.get_info(rs.camera_info.name), d.get_info(rs.camera_info.usb_type_descriptor))
         if not found:
-            raise RuntimeError("没有找到 RealSense 相机")
+            raise RuntimeError("no RealSense camera found")
         if serial is None and len(found) > 1:
-            raise RuntimeError("接了多个相机,用 --serial 指定一个:" + ",".join(f"{s}({n})" for s, (n, _) in found.items()))
+            raise RuntimeError("several cameras are connected; pick one with --serial: " + ", ".join(f"{s} ({n})" for s, (n, _) in found.items()))
         self.serial = serial or next(iter(found))
         if self.serial not in found:
-            raise RuntimeError(f"没有找到序列号 {self.serial},现有:{', '.join(found)}")
+            raise RuntimeError(f"no camera with serial {self.serial}; found: {', '.join(found)}")
         self.name, usb = found[self.serial]
         w, h = (1280, 720) if usb.startswith("3") else (640, 480)
-        self.note = "" if usb.startswith("3") else f"相机接在 USB {usb} 上,只能用 640×480,精度会低一些"
+        self.note = "" if usb.startswith("3") else f"the camera is on USB {usb}: only 640×480, lower accuracy"
         self.pipe, c = rs.pipeline(), rs.config()
         c.enable_device(self.serial)
         c.enable_stream(rs.stream.color, w, h, rs.format.bgr8, 30)
@@ -108,7 +108,7 @@ class SimRig(threading.Thread):
     Serves both as the arm reader (q, t) and as the camera."""
 
     HOLD_S, MOVE_S = 1.1, 0.5
-    render_hook, name, note, mode = None, "simulated D435i", "", "仿真"
+    render_hook, name, note, mode = None, "simulated D435i", "", "simulation"
 
     def __init__(self, role, spec, seed=1, n=45, noise_deg=0.02):
         super().__init__(daemon=True)

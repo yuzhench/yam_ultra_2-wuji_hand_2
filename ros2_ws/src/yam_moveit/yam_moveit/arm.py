@@ -42,7 +42,7 @@ class Arm:
         self.ex = MultiThreadedExecutor(2); self.ex.add_node(self.node)
         threading.Thread(target=self.ex.spin, daemon=True).start()
         if not self.client.wait_for_server(10.0):
-            raise RuntimeError("找不到 /move_to_pose,先启动系统:ros2 launch yam_moveit demo.launch.py")
+            raise RuntimeError("/move_to_pose not found; start the system first: ros2 launch yam_moveit demo.launch.py")
 
     def pose(self, tool="palm"):
         t = self.tf.lookup_transform("world", f"{self.side}_{tool}", rclpy.time.Time(), rclpy.duration.Duration(seconds=2.0)).transform

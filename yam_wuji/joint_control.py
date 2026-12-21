@@ -2,6 +2,7 @@
 
   ~/yam_wuji/joint_control.sh               real arm on can0 + right hand; nothing has power until the buttons are pressed
   ~/yam_wuji/joint_control.sh --sim         simulated motors
+  ... --fixed-com                           gravity compensation uses the open hand's centre of mass whatever the fingers do
 
 Open http://localhost:8092. Grey/coloured = where the robot really is, orange = the target.
 The way to the target is checked for collisions by MoveIt (arm, hand, table), which must be running (~/yam_ws/restart_demo.sh).
@@ -69,34 +70,34 @@ class Checker:
     def path(self, a0, a1, h0, h1):
         """None if the straight way in joint space is free, otherwise a sentence."""
         if not self.cli.service_is_ready():
-            return "碰撞检查没有运行(MoveIt 没启动)"
+            return "collision check is not running (MoveIt not started)"
         n = 2 + int(max(np.degrees(np.abs(a1 - a0)).max() / 2.5, np.degrees(np.abs(h1 - h0)).max() / 6))
         s = np.linspace(0, 1, n)[:, None]
         try:
             with self.lock:
                 c = self.contacts(np.hstack([a0 + s * (a1 - a0), h0 + s * (h1 - h0)]))
         except TimeoutError:
-            return "碰撞检查没有回应"
+            return "collision check did not answer"
         for k, now in enumerate(c[1:], 1):
             for pair, depth in now.items():                        # touching at the start is allowed, pressing in deeper is not
                 if depth > c[0].get(pair, -1.0) + 0.003:
-                    return f"走到 {100 * k // (n - 1)}% 时,{part(pair[0])}会碰到{part(pair[1])}"
+                    return f"at {100 * k // (n - 1)}% of the way the {part(pair[0])} would hit the {part(pair[1])}"
         return None
 
 
 def part(n):
     if n in ("table", "world"):
-        return "桌面"
-    for k, v in (("thumb", "拇指"), ("index", "食指"), ("middle_finger", "中指"), ("ring", "无名指"), ("pinky", "小指"), ("wrist", "手腕"),
-                 ("r_mount", "手的底座"), ("l_mount", "手的底座"), ("_mount", "安装座"), ("flange", "末端电机"), ("base", "手臂底座"), ("palm", "手掌")):
+        return "table"
+    for k, v in (("thumb", "thumb"), ("index", "index finger"), ("middle_finger", "middle finger"), ("ring", "ring finger"), ("pinky", "little finger"), ("wrist", "wrist"),
+                 ("r_mount", "hand base"), ("l_mount", "hand base"), ("_mount", "mount"), ("flange", "end motor"), ("base", "arm base"), ("palm", "palm")):
         if k in n:
             return v
-    return f"手臂第 {n[-1]} 节" if "link" in n else n
+    return f"arm link {n[-1]}" if "link" in n else n
 
 
 class Fixed:
     """Stands in for the readers in simulation."""
-    hand, mode = None, "仿真"
+    hand, mode = None, "simulation"
 
     def __init__(self, q):
         self.q = np.array(q, float)
@@ -118,8 +119,9 @@ def main():
     ap.add_argument("--sim", action="store_true")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8092)
+    ap.add_argument("--fixed-com", action="store_true", help="the end effector's centre of mass stays where it is with the hand open")
     a = ap.parse_args()
-    zh = "右" if a.side == "right" else "左"
+    zh = "right" if a.side == "right" else "left"
 
     lock = None if a.sim else can_lock.claim(a.channel)            # noqa: F841 - kept until the program ends
     server = viser.ViserServer(host=a.host, port=a.port, verbose=False)
@@ -141,7 +143,13 @@ def main():
     hand = Fixed(np.zeros(20)) if a.sim else HandReader(a.side)
     if not a.sim:
         st["arm"].start(), hand.start()
-    drv = Driver(a.side, a.channel, a.sim, lim, q0)
+    def fingers():
+        """Measured finger angles for the centre of mass of the end effector, None while unknown."""
+        if a.sim:
+            return drv.hand.q.copy() if drv.hand else None
+        return hand.q.copy() if hand.live() else None
+
+    drv = Driver(a.side, a.channel, a.sim, lim, q0, fingers=fingers, follow_com=not a.fixed_com)
 
     def arm_now():
         q = drv.arm_q()
@@ -151,18 +159,18 @@ def main():
         return drv.hand.q.copy() if a.sim and drv.hand else hand.q.copy()
 
     # ---------------------------------------------------------------- panel
-    server.gui.add_markdown(f"### 关节控制({zh}臂 + {zh}手{',仿真' if a.sim else ''})\n拖滑块改**橙色的目标**,点 **执行** 才会动。")
-    b_go = server.gui.add_button("执行", color="green")
-    b_stop = server.gui.add_button("停止", color="red")
-    b_relax = server.gui.add_button("完全放松", hint="手臂和手都断电,电机不再出力")
+    server.gui.add_markdown(f"### Joint control ({zh} arm + {zh} hand{', simulation' if a.sim else ''})\nMove the sliders to change the **orange target**; nothing moves until you press **Execute**.")
+    b_go = server.gui.add_button("Execute", color="green")
+    b_stop = server.gui.add_button("Stop", color="red")
+    b_relax = server.gui.add_button("Relax", hint="Power off the arm and the hand: the motors stop holding")
     msg = server.gui.add_html("")
-    with server.gui.add_folder("速度"):
-        v = server.gui.add_slider("手臂最快速度 °/s", 5, 60, 1, 15)
-        acc = server.gui.add_slider("手臂最大加速度 °/s²", 10, 200, 5, 60)
-        vh = server.gui.add_slider("手指最快速度 °/s", 10, 180, 5, 60)
-        safe_way = server.gui.add_checkbox("执行前检查碰撞", True)
-    with server.gui.add_folder("手臂 °"):
-        sa = [server.gui.add_slider(f"关节 {i + 1}", math.ceil(math.degrees(lim[i][0])), math.floor(math.degrees(lim[i][1])), 0.5, 0.0) for i in range(6)]
+    with server.gui.add_folder("Speed"):
+        v = server.gui.add_slider("Arm max speed °/s", 5, 60, 1, 15)
+        acc = server.gui.add_slider("Arm max acceleration °/s²", 10, 200, 5, 60)
+        vh = server.gui.add_slider("Finger max speed °/s", 10, 180, 5, 60)
+        safe_way = server.gui.add_checkbox("Check collisions before executing", True)
+    with server.gui.add_folder("Arm °"):
+        sa = [server.gui.add_slider(f"Joint {i + 1}", math.ceil(math.degrees(lim[i][0])), math.floor(math.degrees(lim[i][1])), 0.5, 0.0) for i in range(6)]
     sh = []
     for f, name in enumerate(FINGERS):
         with server.gui.add_folder(f"{name} °"):
@@ -178,7 +186,7 @@ def main():
             s.value = min(s.max, max(s.min, round(float(x) / step) * step))
 
     def ends():
-        """Start and end of the move. Everything gets power on 执行, so both parts move."""
+        """Start and end of the move. Everything gets power on Execute, so both parts move."""
         ta, th = target()
         a0 = drv.arm_cmd if drv.arm else arm_now()
         h0 = drv.hand_cmd if drv.hand else hand_now()
@@ -196,7 +204,7 @@ def main():
         """Power whatever is still off; both hold where they are. Returns a note about a part that could not be powered."""
         if not drv.arm:
             if not st["arm"].live():
-                raise RuntimeError(f"读不到手臂角度({st['arm'].mode})")
+                raise RuntimeError(f"cannot read the arm angles ({st['arm'].mode})")
             if not a.sim:
                 st["arm"].stop = True
                 st["arm"].join(2)                                  # the bus must be silent before i2rt starts the motors
@@ -208,7 +216,7 @@ def main():
                 raise
         if not drv.hand:
             if not a.sim and hand.hand is None:
-                return "手没有连上,只动手臂。"
+                return "Hand not connected, moving the arm only. "
             drv.power_hand(hand.q.copy() if a.sim else hand.hand)
         return ""
 
@@ -223,31 +231,31 @@ def main():
             if safe_way.value:
                 why = check.path(a0, a1, h0, h1)
                 if why:
-                    say(f"没有执行:{why}。")
+                    say(f"Not executed: {why}.")
                     return
             extra = power_up()
             T = drv.move(a1, h1 if drv.hand else None, math.radians(v.value), math.radians(acc.value), math.radians(vh.value))
-            say(f"{extra}执行中,约 {T:.1f} 秒。")
+            say(f"{extra}Moving, about {T:.1f} s.")
         except BaseException as e:  # noqa: BLE001 - shown to the user
-            say(f"没有执行:{e}")
+            say(f"Not executed: {e}")
             print("go:", repr(e), flush=True)
         finally:
             st["busy"] = False
 
     @b_stop.on_click
     def _(_e):
-        drv.stop("已停止")
+        drv.stop("Stopped.")
         st["relax_t"] = 0.0
 
     @b_relax.on_click
     def _(_e):
         if not drv.arm and not drv.hand:
-            say("已经是放松的。")
+            say("Already relaxed.")
             return
         q = arm_now()
         if drv.arm and (q[1] > FOLDED or q[2] > FOLDED) and time.monotonic() - st["relax_t"] > 3:
             st["relax_t"] = time.monotonic()
-            say("⚠ 手臂没有收起,放松后会掉下来。扶住手臂后,3 秒内再点一次「完全放松」。")
+            say("⚠ The arm is not folded and will fall when relaxed. Hold the arm, then press Relax again within 3 s.")
             return
         st["relax_t"] = 0.0
         if drv.moving:
@@ -258,7 +266,7 @@ def main():
         was_arm = drv.arm is not None
         drv.release_hand()
         drv.release_arm()
-        say("已完全放松,可以用手掰动。")
+        say("Relaxed: the arm and the hand can be moved by hand.")
         if was_arm:
             time.sleep(0.6)                                        # the motors let go by themselves 0.4 s after the last command
             read_again()
@@ -267,7 +275,7 @@ def main():
     @server.on_client_disconnect
     def _(_c):
         if drv.moving and not server.get_clients():
-            drv.stop("网页断开了,已自动停下")
+            drv.stop("The web page disconnected; stopped automatically.")
 
     # ---------------------------------------------------------------- collision check of the current target, in the background
     def watch():
@@ -284,8 +292,8 @@ def main():
             if key != tuple(np.round(np.concatenate(ends()), 2)):
                 continue
             why = check.path(*e)
-            st["way"] = ("bad", f"⚠ {why}") if why else ("on", "✓ 这条路线没有碰撞")
-            seen = None if why and "没有" in why else key            # MoveIt not there: ask again
+            st["way"] = ("bad", f"⚠ {why}") if why else ("on", "✓ This path is collision free")
+            seen = None if why and why.startswith("collision check") else key            # MoveIt not there: ask again
     threading.Thread(target=watch, daemon=True).start()
 
     def on_term(*_):
@@ -315,9 +323,9 @@ def main():
             last = time.monotonic()
             if drv.arm_state == "fault" and not a.sim and st["arm"].stop:
                 read_again()
-            note = drv.message or ("到达。" if st["note"].startswith(("执行中", "手没有连上")) and not drv.moving else st["note"])
+            note = drv.message or ("Arrived." if st["note"].startswith(("Moving", "Hand not connected")) and not drv.moving else st["note"])
             if drv.arm_fault or drv.hand_fault:
-                note = "故障:" + ";".join(x for x in (drv.arm_fault and "手臂" + drv.arm_fault, drv.hand_fault and "手" + drv.hand_fault) if x)
+                note = "Fault: " + "; ".join(x for x in (drv.arm_fault and "arm: " + drv.arm_fault, drv.hand_fault and "hand: " + drv.hand_fault) if x)
             way = st["way"][1] if st["way"][0] == "bad" and not drv.moving else ""
             html = f'{CSS}<div class=jc>' + (f'<span class=bad>{way}</span><br>' if way else "") + (f"<b>{note}</b>" if note else "") + "</div>"
             if not (note or way):

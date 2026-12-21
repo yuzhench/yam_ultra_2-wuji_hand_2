@@ -184,6 +184,31 @@ def ee_parameters(side="right", theta=0.0):
     return total, np.concatenate([R.T @ (com - o), quat(V), w])
 
 
+class FingerMoment:
+    """sum(m * p) of everything beyond joint 6, in the flange frame, for the 20 finger angles (SDK order).
+
+    The arm's gravity model holds the end effector as one rigid body. When the fingers bend, its centre of mass moves by
+    (moment(q) - moment(open)) / mass; for gravity this is exact (all that matters is total mass and centre of mass).
+    """
+
+    def __init__(self, side="right", theta=0.0):
+        self.m = build_model(side, theta)
+        self.d = mujoco.MjData(self.m)
+        self.f = self.m.body("gripper").id
+        self.ids = [b for b in range(self.m.nbody) if b == self.f or _has_ancestor(self.m, b, self.f)]
+        self.mass = self.m.body_mass[self.ids].copy()
+        self.adr = [self.m.jnt_qposadr[j] for j in range(self.m.njnt) if self.m.joint(j).name[:2] in ("r_", "l_")]
+        assert len(self.adr) == 20, len(self.adr)
+
+    def __call__(self, q_hand):
+        d = self.d
+        d.qpos[:] = 0
+        d.qpos[self.adr] = q_hand
+        mujoco.mj_kinematics(self.m, d)
+        R, o = d.xmat[self.f].reshape(3, 3), d.xpos[self.f]
+        return R.T @ (self.mass @ d.xipos[self.ids] - self.mass.sum() * o)
+
+
 def _has_ancestor(m, b, a):
     while b:
         b = m.body_parentid[b]

@@ -2,6 +2,7 @@
 
 Arm: i2rt's own robot class (PD + gravity compensation, ~250 Hz). Hand: wuji-sdk. Both follow one clock, so they start and
 arrive together along a straight line in joint space with zero speed and acceleration at both ends.
+The centre of mass of the end effector in i2rt's gravity model follows the measured finger angles (ComFollower).
 
   off      motors without power
   holding  powered, keeps the last commanded pose
@@ -40,19 +41,62 @@ def arm_limits(model, side):
     return lim
 
 
+def gravity_model(robot):
+    """The MuJoCo model i2rt evaluates for gravity compensation every control cycle. Not part of i2rt's API (v1.4.9)."""
+    m = getattr(getattr(robot, "kdl", None), "model", None)
+    if m is None:
+        raise RuntimeError("i2rt's gravity model (robot.kdl.model) was not found, so the centre of mass cannot follow the fingers; add --fixed-com to turn following off")
+    return m
+
+
+class ComFollower:
+    """Moves the end effector's centre of mass in MuJoCo models (one rigid body named `gripper`) with the fingers.
+
+    com = base + (moment(q) - moment(open)) / mass. base is what the model was built with (hand open), so it can come
+    from measurement later while the shift still comes from the hand model. MuJoCo reads body_ipos on every evaluation.
+    Make it before the motors start (building the hand model takes ~0.1 s), attach the models afterwards (instant).
+    """
+
+    def __init__(self, side, theta, mass):
+        self.moment = g.FingerMoment(side, theta)
+        self.open, self.mass, self.rows, self.shift = self.moment(np.zeros(20)), float(mass), [], np.zeros(3)
+
+    def attach(self, m):
+        b = m.body("gripper").id
+        if abs(m.body_mass[b] - self.mass) > 1e-6:
+            raise RuntimeError(f"the end effector in the gravity model weighs {m.body_mass[b]:.4f} kg, not the {self.mass:.4f} kg it was given: wrong body")
+        self.rows.append((m.body_ipos[b], m.body_ipos[b].copy()))   # a view into the model, and its starting value
+        return self
+
+    def set(self, q_hand):
+        self.shift = (self.moment(q_hand) - self.open) / self.mass
+        for row, base in self.rows:
+            row[:] = base + self.shift
+
+
 class RealArm:
-    def __init__(self, channel, side):
+    def __init__(self, channel, side, follow=True):
         from i2rt.robots.get_robot import get_yam_robot
         from i2rt.robots.utils import ArmType, GripperType
-        mass, inertia = g.ee_parameters(side, g.load_theta(side))
+        theta = g.load_theta(side)
+        mass, inertia = g.ee_parameters(side, theta)
+        com = ComFollower(side, theta, mass) if follow else None
         self.r = get_yam_robot(channel=channel, arm_type=ArmType.YAM_ULTRA_2, gripper_type=GripperType.NO_GRIPPER,
                                zero_gravity_mode=False, ee_mass=mass, ee_inertia=inertia)   # holds the pose it starts in
+        try:
+            self.com = com.attach(gravity_model(self.r)) if follow else None
+        except BaseException:
+            self.r.close()
+            raise
 
 
 class SimArm:
-    """The same i2rt robot class on i2rt's simulated motors, with friction from i2rt's arm config."""
+    """The same i2rt robot class on i2rt's simulated motors, with friction from i2rt's arm config.
 
-    def __init__(self, side, q0):
+    The plant's centre of mass always follows the fingers (that is the physics); the controller's only with follow.
+    """
+
+    def __init__(self, side, q0, follow=True):
         from i2rt.robots.motor_chain_robot import MotorChainRobot
         from i2rt.robots.sim_motor_chain import SimMotorChain
         from i2rt.robots.utils import ArmType, GripperType, _load_arm_config, combine_arm_and_gripper_xml
@@ -81,11 +125,16 @@ class SimArm:
                     time.sleep(max(0.0, nxt - time.monotonic()))
 
         hw = _load_arm_config(ArmType.YAM_ULTRA_2)
-        mass, inertia = g.ee_parameters(side, g.load_theta(side, allow_sim=True))
+        theta = g.load_theta(side, allow_sim=True)
+        mass, inertia = g.ee_parameters(side, theta)
         xml = combine_arm_and_gripper_xml(ArmType.YAM_ULTRA_2, GripperType.NO_GRIPPER, ee_mass=mass, ee_inertia=inertia)
+        self.com = ComFollower(side, theta, mass)
         self.plant = Plant(xml, [tuple(x) for x in hw.motor_list], hw.coulomb_friction)
         self.r = MotorChainRobot(self.plant, xml_path=xml, gravity_comp_factor=np.ones(6), kp=hw.kp.copy(), kd=hw.kd.copy(),
                                  grav_comp_kd=hw.grav_comp_kd.copy(), zero_gravity_mode=False, arm_type=ArmType.YAM_ULTRA_2)
+        self.com.attach(self.plant.model)
+        if follow:
+            self.com.attach(gravity_model(self.r))
 
 
 class RealHand:
@@ -129,9 +178,12 @@ class SimHand:
 class Driver(threading.Thread):
     """arm_state / hand_state: off, holding, moving, fault. message: why something stopped, in words for the user."""
 
-    def __init__(self, side="right", channel="can0", sim=False, limits=None, q0=None):
+    def __init__(self, side="right", channel="can0", sim=False, limits=None, q0=None, fingers=None, follow_com=True):
+        """fingers: callable giving the 20 measured finger angles (rad), or None while unknown; without it the commanded
+        angles are used. follow_com: move the end effector's centre of mass in the gravity model with the fingers."""
         super().__init__(daemon=True, name="driver")
         self.side, self.channel, self.sim, self.limits, self.q0 = side, channel, sim, np.asarray(limits, float), q0
+        self.fingers, self.follow_com = fingers, follow_com
         self.lock = threading.RLock()
         self.arm = self.hand = None
         self.arm_cmd, self.hand_cmd, self.plan = None, None, None
@@ -145,7 +197,7 @@ class Driver(threading.Thread):
     def power_arm(self):
         if self.arm:
             return
-        arm = SimArm(self.side, self.q0) if self.sim else RealArm(self.channel, self.side)
+        arm = SimArm(self.side, self.q0, self.follow_com) if self.sim else RealArm(self.channel, self.side, self.follow_com)
         with self.lock:
             self.arm_fault, self.over = "", 0
             self.arm_cmd, self.arm = np.array(arm.r.get_joint_pos(), float)[:6], arm
@@ -198,21 +250,21 @@ class Driver(threading.Thread):
         """Start moving (returns the duration). Parts without power, or given as None, stay where they are."""
         with self.lock:
             if self.plan:
-                raise RuntimeError("上一个动作还没结束")
+                raise RuntimeError("the previous move has not finished")
             if not self.arm and not self.hand:
-                raise RuntimeError("还没有通电")
+                raise RuntimeError("not powered yet")
             a0 = self.arm_cmd if self.arm else np.zeros(6)
             h0 = self.hand_cmd if self.hand else np.zeros(20)
             a1 = np.clip(q_arm, self.limits[:, 0], self.limits[:, 1]) if self.arm and q_arm is not None else a0
             h1 = np.asarray(q_hand, float) if self.hand and q_hand is not None else h0
             if not (np.isfinite(a1).all() and np.isfinite(h1).all()):
-                raise ValueError("目标不是有效数字")
+                raise ValueError("the target is not a valid number")
             T = self.duration(a1 - a0, h1 - h0, v, a, v_hand)
             self.message, self.over = "", 0
             self.plan = dict(a0=a0.copy(), a1=a1, h0=h0.copy(), h1=h1, T=T, t=0.0, stop=None)
             return T
 
-    def stop(self, why="已停止"):
+    def stop(self, why="Stopped."):
         with self.lock:
             if self.plan and self.plan["stop"] is None:
                 self.plan["stop"], self.message = 0.0, why
@@ -244,8 +296,12 @@ class Driver(threading.Thread):
         if self.arm:
             r = self.arm.r
             if not (r._server_thread.is_alive() and r.motor_chain.running):
-                self._fail_arm("电机报错或通信中断,手臂已经不出力")
+                self._fail_arm("a motor reported an error or stopped answering; the arm no longer holds itself")
             else:
+                if self.arm.com:
+                    qh = self.fingers() if self.fingers else (self.hand_cmd if self.hand else None)
+                    if qh is not None:
+                        self.arm.com.set(qh)
                 if p:
                     r.command_joint_pos(self.arm_cmd.copy())
                 q = np.array(r.get_joint_pos(), float)[:6]
@@ -256,7 +312,7 @@ class Driver(threading.Thread):
                     j = int(np.argmax(np.abs(err) / BLOCKED)) + 1
                     self.arm_cmd, self.plan, self.over = q, None, 0   # give way: hold where it is now
                     r.command_joint_pos(q.copy())
-                    self.message = f"关节 {j} 被挡住了(差 {math.degrees(abs(err[j - 1])):.0f}°),已停在当前位置"
+                    self.message = f"Joint {j} is blocked ({math.degrees(abs(err[j - 1])):.0f}° off); stopped where it is."
                     print(self.message, flush=True)
         if self.hand:
             self.hand.send(self.hand_cmd)                            # keeps sending while holding
@@ -281,7 +337,7 @@ class Driver(threading.Thread):
             except Exception as e:  # noqa: BLE001
                 with self.lock:
                     self.plan = None
-                    self.message = f"控制出错:{e}"
+                    self.message = f"Control error: {e}"
                 print("driver:", repr(e), flush=True)
             nxt = max(nxt + 1 / HZ, time.monotonic() - 0.01)
             time.sleep(max(0.0, nxt - time.monotonic()))

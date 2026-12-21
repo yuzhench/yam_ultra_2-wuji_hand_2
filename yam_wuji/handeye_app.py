@@ -39,27 +39,27 @@ from live_view import ArmReader  # noqa: E402
 
 SIDE = a.side or ("left" if a.role.endswith("left") else "right")
 IN_HAND = io.in_hand(a.role)
-GATE = {"BOARD": "看到的角点", "PNP": "单帧位姿", "CAM": "画面静止", "TRK": "手臂静止", "NEW": "和之前的姿势不同"}
-WARN = {"The rotations": "⚠ 转动几乎都绕同一个轴,**结果不可信**。请增加朝别的方向倾斜的姿势。",
-        "The board stayed": "⚠ 板子总在画面同一处,请让它也出现在边缘和角落,远近都拍一些。",
-        "The data fit": "⚠ 数据推出的格子边长和设置不一致,请用卡尺量板子,改 print_scale。",
-        "Samples that": "⚠ 个别样本误差明显偏大:"}
+GATE = {"BOARD": "corners seen", "PNP": "single-frame pose", "CAM": "image still", "TRK": "arm still", "NEW": "different from earlier poses"}
+WARN = {"The rotations": "⚠ Almost all rotations are about the same axis: **the result cannot be trusted**. Add poses tilted in other directions.",
+        "The board stayed": "⚠ The board is always in the same part of the image. Also put it near the edges and corners, near and far.",
+        "The data fit": "⚠ The square size implied by the data does not match the setting. Measure the board with calipers and change print_scale.",
+        "Samples that": "⚠ Some samples have clearly larger errors: "}
 
 
 def result_md(r, saved):
     if r.get("kind") == "verify":
-        return (f"**验证 {r['n_views']} 个姿势**\n\n板子位置的离散度:中位 {r['board_spread_mm']['median']:.1f} mm,最大 {r['board_spread_mm']['max']:.1f} mm;"
-                f"角度最大 {r['board_spread_deg']['max']:.2f}°\n\n相机没松动时应该只有几毫米。")
+        return (f"**Verified {r['n_views']} poses**\n\nSpread of the board position: median {r['board_spread_mm']['median']:.1f} mm, max {r['board_spread_mm']['max']:.1f} mm; "
+                f"angle max {r['board_spread_deg']['max']:.2f}°\n\nIf the camera has not moved this should be a few millimetres.")
     p, sq, tc = np.array(r["pos_m"]) * 1000, r["square_length_m"], r["tracker_correction"]
-    out = [f"**{r['n_samples']} 个样本的结果**" + (" ✅ 已保存" if saved else "(还没保存)"), "",
-           "| 项目 | 数值 |", "|---|---|",
-           f"| {'相机在第 6 关节坐标系' if IN_HAND else '相机在手臂底座坐标系'} | {p[0]:.1f}, {p[1]:.1f}, {p[2]:.1f} mm |",
-           f"| 重投影误差 | 中位 {r['reproj_px']['median']:.2f} px,最大 {r['reproj_px']['max']:.2f} px |",
-           f"| 手臂读数修正量 | 中位 {tc['mm_median']:.2f} mm / {tc['deg_median']:.2f}° |",
-           f"| 转轴覆盖(要 ≥ 0.30) | {r['axis_coverage'][0]:.2f} |",
-           f"| 格子边长:设置 / 数据推出 | {sq['configured'] * 1000:.2f} / {sq['free_fit'] * 1000:.2f} mm |"]
+    out = [f"**Result from {r['n_samples']} samples**" + (" ✅ saved" if saved else " (not saved yet)"), "",
+           "| Item | Value |", "|---|---|",
+           f"| {'Camera in the joint 6 frame' if IN_HAND else 'Camera in the arm base frame'} | {p[0]:.1f}, {p[1]:.1f}, {p[2]:.1f} mm |",
+           f"| Reprojection error | median {r['reproj_px']['median']:.2f} px, max {r['reproj_px']['max']:.2f} px |",
+           f"| Correction to the arm reading | median {tc['mm_median']:.2f} mm / {tc['deg_median']:.2f}° |",
+           f"| Rotation axis coverage (needs ≥ 0.30) | {r['axis_coverage'][0]:.2f} |",
+           f"| Square size: set / from data | {sq['configured'] * 1000:.2f} / {sq['free_fit'] * 1000:.2f} mm |"]
     if r.get("leave_one_out"):
-        out.append(f"| 去掉任一样本,结果最多变化 | {r['leave_one_out']['trans_mm_max']:.2f} mm / {r['leave_one_out']['rot_deg_max']:.2f}° |")
+        out.append(f"| Largest change when leaving out one sample | {r['leave_one_out']['trans_mm_max']:.2f} mm / {r['leave_one_out']['rot_deg_max']:.2f}° |")
     for w in r["warnings"]:
         zh = next((v for k, v in WARN.items() if w.startswith(k)), w)
         out += ["", zh + (w.split("rest:")[-1].split("—")[0] if w.startswith("Samples") else "")]
@@ -90,21 +90,21 @@ def main():
         theta = 0.0
     sc = Scene(sv, g.build_model(SIDE, theta), "/arm")
 
-    sv.gui.add_markdown(f"### 手眼标定 · {a.role}{'' if a.real else ' · 仿真'}")
-    sv.gui.add_markdown(("相机装在手腕上,**板子平放在桌上不动**。" if IN_HAND else "相机固定不动,**板子固定在手臂末端**。") +
-                        "每换一个姿势就停一下,五项都变绿会自动记录。朝**前后左右**都倾斜 30° 左右,远近都拍。" + (f"\n\n⚠ {cam.note}" if cam.note else ""))
+    sv.gui.add_markdown(f"### Hand-eye calibration · {a.role}{'' if a.real else ' · simulation'}")
+    sv.gui.add_markdown(("Camera on the wrist, **board lying still on the table**. " if IN_HAND else "Camera fixed, **board fixed on the end of the arm**. ") +
+                        "Pause at each new pose; a sample is recorded automatically when all five checks turn green. Tilt about 30° **forwards, backwards, left and right**, near and far." + (f"\n\n⚠ {cam.note}" if cam.note else ""))
     picture = sv.gui.add_image(np.zeros((270, 480, 3), np.uint8), format="jpeg")
     gates = sv.gui.add_markdown("")
     if a.real:
-        held = sv.gui.add_checkbox("我已扶住手臂", False)
-        b_arm = sv.gui.add_button("手臂进入零重力(电机会通电)", color="orange")
-        b_off = sv.gui.add_button("断开手臂(先扶住)", disabled=True)
-    b_start = sv.gui.add_button("开始标定", color="green")
-    b_take = sv.gui.add_button("手动记录一张")
-    b_drop = sv.gui.add_button("删掉上一张")
-    b_solve = sv.gui.add_button("现在就求解")
-    b_save = sv.gui.add_button("保存结果", disabled=True)
-    b_ver = sv.gui.add_button("验证已保存的结果")
+        held = sv.gui.add_checkbox("I am holding the arm", False)
+        b_arm = sv.gui.add_button("Arm to zero gravity (powers the motors)", color="orange")
+        b_off = sv.gui.add_button("Disconnect the arm (hold it first)", disabled=True)
+    b_start = sv.gui.add_button("Start calibration", color="green")
+    b_take = sv.gui.add_button("Record one manually")
+    b_drop = sv.gui.add_button("Delete the last one")
+    b_solve = sv.gui.add_button("Solve now")
+    b_save = sv.gui.add_button("Save result", disabled=True)
+    b_ver = sv.gui.add_button("Verify the saved result")
     note, result = sv.gui.add_markdown(""), sv.gui.add_markdown("")
     msg = {"t": ""}
 
@@ -135,13 +135,13 @@ def main():
                                  "camera_serial": r["camera_serial"], "n_samples": r["n_samples"], "degenerate": r["degenerate"],
                                  "reproj_px_median": r["reproj_px"]["median"], "axis_coverage": r["axis_coverage"],
                                  "print_scale": cfg["board"]["print_scale"], "data": r["dir"]}, indent=2, ensure_ascii=False))
-        msg["t"] = f"✅ 已保存到 `config/{f.name}`"
+        msg["t"] = f"✅ Saved to `config/{f.name}`"
     b_save.on_click(guard(save))
 
     if a.real:
         def connect():
             if not held.value:
-                raise RuntimeError("请先扶住手臂,并勾选上面的选项")
+                raise RuntimeError("Hold the arm first and tick the box above")
             reader.ask = False                         # leave the bus to the control program
             time.sleep(0.2)
             b_arm.disabled = True
@@ -182,10 +182,10 @@ def main():
             elif not run and cam.latest()[0] is not None:
                 picture.image = cv2.resize(cv2.cvtColor(cam.latest()[0], cv2.COLOR_BGR2RGB), (480, 270))
             if run:
-                gates.content = (f"**已记录 {run['n']} / {run['target']}**" + (" · 正在计算……" if run["solving"] else "") + "\n\n" +
+                gates.content = (f"**Recorded {run['n']} / {run['target']}**" + (" · computing…" if run["solving"] else "") + "\n\n" +
                                  "\n".join(f"- {'🟢' if k['ok'] else '🔴'} {GATE[k['name']]}:{k['text']}" for k in run["gates"] if k["name"] in GATE))
             else:
-                gates.content = "手臂读数:" + ("正常" if reader.live() else f"**没有**({reader.mode})")
+                gates.content = "Arm reading: " + ("OK" if reader.live() else f"**none** ({reader.mode})")
             note.content = msg["t"]
             b_save.disabled = not (res and res.get("kind") == "solve") or bool(res.get("applied"))
             key = (id(res), bool(res and res.get("applied")))

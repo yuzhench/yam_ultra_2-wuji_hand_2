@@ -16,7 +16,7 @@ def claim(channel):
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         os.close(fd)
-        raise RuntimeError(f"已经有另一个程序在控制 {channel}") from None
+        raise RuntimeError(f"another program is already controlling {channel}") from None
     return fd
 
 

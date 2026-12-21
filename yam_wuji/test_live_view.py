@@ -37,7 +37,7 @@ time.sleep(2); print("idle bus  :", np.round(r.q, 3), r.mode); assert r.live() a
 assert all(d[2] == 0x33 and d[3] == 81 for _, i, d in seen if i == 0x7FF) and all(i == 0x7FF for _, i, _ in seen), "sent something other than a read"
 raw += 0.1; true += 0.1
 run["ctrl"] = True; c = threading.Thread(target=controller); c.start(); time.sleep(0.5); n = r.sent; time.sleep(2)
-print("controlled:", np.round(r.q, 3), r.mode, "| frames sent by viewer:", r.sent - n); assert r.live() and np.allclose(r.q, true, atol=2e-3) and r.sent == n and "旁听" in r.mode
+print("controlled:", np.round(r.q, 3), r.mode, "| frames sent by viewer:", r.sent - n); assert r.live() and np.allclose(r.q, true, atol=2e-3) and r.sent == n and "listening" in r.mode
 run["ctrl"] = False; c.join(); time.sleep(1.5); assert r.live() and r.sent > n; print("released  : reading again")
 run["motors"] = False; time.sleep(1.5); print("power off :", r.mode, "| live:", r.live()); assert not r.live()
 import math as _m, pathlib

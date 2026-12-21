@@ -39,11 +39,45 @@ def simulated():
     say("hand keeps its pose when only the arm moves", np.allclose(d.hand.q, hand))
     now = d.arm_q(); d.arm.plant.block = (0, now[0] + math.radians(4)); tgt = d.arm_cmd.copy(); tgt[0] += math.radians(40)
     d.move(tgt, None, math.radians(30), math.radians(80)); t, q, c = record(d, 2.0)
-    say("blocked joint: gives way", "挡住" in d.message and not d.moving and np.degrees(abs(c[-1][0] - q[-1][0])) < 2, d.message); d.arm.plant.block = None
+    say("blocked joint: gives way", "blocked" in d.message and not d.moving and np.degrees(abs(c[-1][0] - q[-1][0])) < 2, d.message); d.arm.plant.block = None
     try: d.move([float("nan")] * 6); say("refuses nonsense", False)
     except ValueError: say("refuses nonsense", True)
     x = d.move(np.radians([999, -999, 999, 0, 0, 999]), None, 1.0, 3.0); say("targets are kept inside the limits", np.all(d.plan["a1"] <= lim[:, 1] + 1e-9) and np.all(d.plan["a1"] >= lim[:, 0] - 1e-9), f"joint 6 at most {math.degrees(d.plan['a1'][5]):.1f} deg")
     d.stop(); time.sleep(0.6); d.arm.plant.running = False; time.sleep(0.3); say("motor failure is noticed", d.arm_state == "fault" and d.hand_state == "holding", d.arm_fault); d.shutdown()
+
+def com_follows_fingers():
+    """The end effector's centre of mass in i2rt's gravity model follows the fingers."""
+    import mujoco
+    from arm_driver import ComFollower
+    from i2rt.robots.utils import ArmType, GripperType, combine_arm_and_gripper_xml
+    from i2rt.utils.mujoco_utils import MuJoCoKDL
+    th = g.load_theta("right", allow_sim=True); mass, inertia = g.ee_parameters("right", th)
+    full = g.build_model("right", th); fd = mujoco.MjData(full)
+    hj = [j for j in range(full.njnt) if full.joint(j).name[:2] == "r_"]; hl = np.array([full.jnt_range[j] for j in hj]); hadr = [full.jnt_qposadr[j] for j in hj]
+    fist = np.array([0.8 * hl[i, 1] if "abd" not in full.joint(j).name else 0.0 for i, j in enumerate(hj)])
+    kdl = MuJoCoKDL(combine_arm_and_gripper_xml(ArmType.YAM_ULTRA_2, GripperType.NO_GRIPPER, ee_mass=mass, ee_inertia=inertia))
+    c, z, rng, worst, before = ComFollower("right", th, mass).attach(kdl.model), np.zeros(6), np.random.default_rng(0), 0.0, 0.0
+    for _ in range(200):                                           # one rigid body + moved centre of mass == the hand with all its joints
+        qa, qh = rng.uniform(lim[:, 0], lim[:, 1]), rng.uniform(hl[:, 0], hl[:, 1])
+        fd.qpos[:] = 0; fd.qpos[:6] = qa; fd.qpos[hadr] = qh; mujoco.mj_forward(full, fd)
+        c.set(np.zeros(20)); before = max(before, np.abs(kdl.compute_inverse_dynamics(qa, z, z) - fd.qfrc_bias[:6]).max())
+        c.set(qh); worst = max(worst, np.abs(kdl.compute_inverse_dynamics(qa, z, z) - fd.qfrc_bias[:6]).max())
+    say("gravity with a moved centre of mass = full hand model", worst < 1e-9, f"200 poses: {worst:.1e} N*m (fixed centre of mass: up to {before:.3f} N*m)")
+    pose, sag = np.radians([0, 45, 45, 30, 0, 0]), {}
+    for follow in (True, False):
+        d = Driver("right", sim=True, limits=lim, q0=np.radians([0, 2, 2, -5, 0, -90]), follow_com=follow)
+        d.power_arm(); d.power_hand(np.zeros(20)); d.arm.plant.model.dof_frictionloss[:] = 0   # no friction: it would hide 0.1 deg
+        if follow:
+            d.fingers = lambda: fist; time.sleep(0.1)
+            say("measured finger angles are used when given", np.allclose(d.arm.com.shift, (c.moment(fist) - c.open) / mass), f"shift {np.round(d.arm.com.shift * 1000, 1)} mm"); d.fingers = None
+        T = d.move(pose, np.zeros(20), math.radians(30), math.radians(80)); time.sleep(T + 1.5)
+        err = lambda: np.mean([d.arm_q() - d.arm_cmd for _ in range(60) if time.sleep(0.005) is None], 0)
+        e_open = err(); T = d.move(None, fist, v_hand=3.0); time.sleep(T + 1.5); sag[follow] = err() - e_open
+        kp = d.arm.r._kp; d.shutdown()
+    c.set(np.zeros(20)); t0 = kdl.compute_inverse_dynamics(pose, z, z).copy(); c.set(fist); expect = -(kdl.compute_inverse_dynamics(pose, z, z) - t0) / kp
+    print("     fist minus open, deg   following:", np.round(np.degrees(sag[True]), 3), "\n                            fixed:    ", np.round(np.degrees(sag[False]), 3), "\n                            expected: ", np.round(np.degrees(expect), 3))
+    say("fixed centre of mass: the fist sags as predicted", np.abs(sag[False] - expect)[3:].max() < 0.25 * np.abs(expect)[3:].max(), f"joints 4-6 within {np.degrees(np.abs(sag[False] - expect)[3:].max()):.3f} deg")
+    say("following: the fist makes no difference", np.degrees(np.abs(sag[True])).max() < 0.03, f"largest {np.degrees(np.abs(sag[True])).max():.3f} deg")
 
 def virtual_bus(ch):
     import can, mujoco
@@ -101,6 +135,7 @@ def virtual_bus(ch):
     say("a silent motor is noticed", d.arm_state == "fault", f"after {time.monotonic() - t0:.2f} s: {d.arm_fault}"); time.sleep(0.8); say("all motors let go afterwards", not any(on))
     mute.clear(); time.sleep(1.0); d.power_arm(); time.sleep(0.5); say("can be powered again after the fault", d.arm_state == "holding"); d.shutdown(); run[0] = False
 
-(virtual_bus(sys.argv[1]) if len(sys.argv) > 1 else simulated())
+if len(sys.argv) > 1: virtual_bus(sys.argv[1])
+else: simulated(); com_follows_fingers()
 print("ALL OK" if ok else "FAILED", flush=True)
 import os; os._exit(0 if ok else 1)

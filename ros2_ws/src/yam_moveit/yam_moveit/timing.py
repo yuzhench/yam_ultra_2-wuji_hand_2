@@ -19,7 +19,7 @@ def limits(value, default, hard, name):
     """None / empty -> default; one number -> all joints; six numbers -> per joint. Never above the hard limit."""
     v = np.atleast_1d(np.asarray(default if value is None or np.size(value) == 0 else value, float))
     if v.size not in (1, 6) or not np.isfinite(v).all() or (v <= 0).any():
-        raise ValueError(f"{name} 要填 1 个或 6 个正数")
+        raise ValueError(f"{name} must be 1 or 6 positive numbers")
     return np.minimum(np.broadcast_to(v, 6), hard)
 
 

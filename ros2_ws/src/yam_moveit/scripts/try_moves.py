@@ -15,12 +15,12 @@ sys.path.insert(0, str(Path.home() / "yam_wuji"))
 import geometry as g  # noqa: E402
 from calibrate_app import Scene  # noqa: E402
 
-arms = {"右臂": Arm("right"), "左臂": Arm("left")}; node = arms["右臂"].node; Q = {}
+arms = {"Right arm": Arm("right"), "Left arm": Arm("left")}; node = arms["Right arm"].node; Q = {}
 node.create_subscription(JointState, "/joint_states", lambda m: Q.update(zip(m.name, m.position)), 10)
 scene_srv = node.create_client(ApplyPlanningScene, "apply_planning_scene"); scene_srv.wait_for_service()
 while "right_joint1" not in Q or "left_joint1" not in Q: time.sleep(0.05)
-base = {"右臂": (0, arms["右臂"].tf.lookup_transform("world", "right_base", __import__("rclpy").time.Time()).transform.translation.y, 0)}
-base["左臂"] = (0, -base["右臂"][1], 0)
+base = {"Right arm": (0, arms["Right arm"].tf.lookup_transform("world", "right_base", __import__("rclpy").time.Time()).transform.translation.y, 0)}
+base["Left arm"] = (0, -base["Right arm"][1], 0)
 
 sv = viser.ViserServer(host="127.0.0.1", port=8094, verbose=False); sv.scene.set_up_direction("+z"); sv.gui.configure_theme(control_width="large")
 sv.scene.add_box("/table", dimensions=(1.2, 1.8, 0.04), position=(0.25, 0, -0.021), color=(205, 200, 190))
@@ -30,12 +30,12 @@ for name, a in arms.items():
     sv.scene.add_frame(f"/{a.side}", position=base[name], show_axes=False); models[name] = Scene(sv, g.build_model(a.side, 0.0), f"/{a.side}")
 fk = {n: mujoco.MjData(m.m) for n, m in models.items()}; OFF = {n: np.linalg.inv(arms[n].pose("flange")) @ arms[n].pose("palm") for n in arms}
 
-sv.gui.add_markdown("### A 到 B 的三种运动(仿真)\n拖动画面里的坐标轴设目标,再点下面的按钮。\n\n🟠 `move_fast` · 🔵 `move_straight` · 🟢 `move_avoid`")
-which = sv.gui.add_dropdown("手臂", tuple(arms)); vmax = sv.gui.add_slider("最快速度 rad/s", 0.1, 2.0, 0.1, 1.0); amax = sv.gui.add_slider("最大加速度 rad/s²", 0.5, 10.0, 0.5, 3.0); hmax = sv.gui.add_slider("手掌最快 m/s(0=不限)", 0.0, 1.0, 0.05, 0.0)
-ignore = sv.gui.add_checkbox("忽略碰撞(只对 fast 和 straight)", False); obstacle = sv.gui.add_checkbox("放一个障碍物(可拖动)", False)
+sv.gui.add_markdown("### Three ways from A to B (simulation)\nDrag the axes in the view to set the target, then press a button below.\n\n🟠 `move_fast` · 🔵 `move_straight` · 🟢 `move_avoid`")
+which = sv.gui.add_dropdown("Arm", tuple(arms)); vmax = sv.gui.add_slider("Max speed rad/s", 0.1, 2.0, 0.1, 1.0); amax = sv.gui.add_slider("Max acceleration rad/s²", 0.5, 10.0, 0.5, 3.0); hmax = sv.gui.add_slider("Max palm speed m/s (0 = no limit)", 0.0, 1.0, 0.05, 0.0)
+ignore = sv.gui.add_checkbox("Ignore collisions (fast and straight only)", False); obstacle = sv.gui.add_checkbox("Add an obstacle (draggable)", False)
 COLOR = {"move_fast": (240, 130, 20), "move_straight": (40, 110, 230), "move_avoid": (30, 160, 90)}
 btn = {m: sv.gui.add_button(m, color=c) for m, c in zip(COLOR, ("orange", "blue", "green"))}
-b_cmp, b_stop, b_back = sv.gui.add_button("只画出三条路线,不移动"), sv.gui.add_button("停止", color="red"), sv.gui.add_button("目标放回手掌处")
+b_cmp, b_stop, b_back = sv.gui.add_button("Only draw the three paths, do not move"), sv.gui.add_button("Stop", color="red"), sv.gui.add_button("Put the target back at the palm")
 text = sv.gui.add_markdown("")
 def quat(R): q = np.zeros(4); mujoco.mju_mat2Quat(q, R.ravel()); return q
 target = sv.scene.add_transform_controls("/target", scale=0.14); box = sv.scene.add_transform_controls("/obstacle", scale=0.12, disable_rotations=True, position=(0.5, -0.17, 0.18), visible=False)
@@ -43,7 +43,7 @@ sv.scene.add_box("/obstacle/body", dimensions=(0.10, 0.04, 0.36), color=(200, 70
 
 def reset_target(*_, away=False):
     T = arms[which.value].pose()
-    if away: T[:3, 3] += [-0.10, 0.30 if which.value == "右臂" else -0.30, -0.10]      # something to look at on the first click
+    if away: T[:3, 3] += [-0.10, 0.30 if which.value == "Right arm" else -0.30, -0.10]      # something to look at on the first click
     target.position, target.wxyz = T[:3, 3], quat(T[:3, :3])
 def goal():
     T = np.eye(4); R = np.zeros(9); mujoco.mju_quat2Mat(R, np.asarray(target.wxyz, float)); T[:3, :3], T[:3, 3] = R.reshape(3, 3), target.position; return T
@@ -63,15 +63,15 @@ def draw(m, r):
 def clear():
     for m in COLOR: sv.scene.add_line_segments(f"/path/{m}", points=np.zeros((1, 2, 3), np.float32), colors=(0, 0, 0), line_width=1)
 def line(m, r, L): return f"| `{m}` | {'✅ ' + r.message if r.success else '❌ ' + r.message} | {r.planning_time*1e3:.0f} ms | " + (f"{r.duration:.2f} s | {L*100:.0f} cm |" if r.success else "— | — |")
-HEAD = "| | 结果 | 规划 | 移动 | 路程 |\n|---|---|---|---|---|\n"; busy = threading.Lock()
+HEAD = "| | Result | Planning | Motion | Path |\n|---|---|---|---|---|\n"; busy = threading.Lock()
 def call(m, plan_only): kw = {} if m == "move_avoid" else dict(ignore_collisions=ignore.value); return getattr(arms[which.value], m)(goal(), max_velocity=vmax.value, max_acceleration=amax.value, max_hand_speed=hmax.value, plan_only=plan_only, **kw)
 def job(ms, move):
     if not busy.acquire(blocking=False): return
     try:
         clear(); rows = ""
         for m in ms:
-            text.content = HEAD + rows + f"| `{m}` | 规划中…… | | | |"; r = call(m, True); L = draw(m, r) if r.success else 0
-            if r.success and move: text.content = HEAD + rows + f"| `{m}` | 移动中…… | | | |"; r = call(m, False); L = draw(m, r) if r.success else L
+            text.content = HEAD + rows + f"| `{m}` | planning… | | | |"; r = call(m, True); L = draw(m, r) if r.success else 0
+            if r.success and move: text.content = HEAD + rows + f"| `{m}` | moving… | | | |"; r = call(m, False); L = draw(m, r) if r.success else L
             rows += line(m, r, L) + "\n"; text.content = HEAD + rows
     except Exception as e: text.content = f"⚠ {e}"  # noqa: BLE001
     finally: busy.release()

@@ -105,13 +105,13 @@ class MoveToPoseNode(Node):
         t = threading.Timer(seconds, end, (False,)); t.daemon = True; t.start()
         ok = await gate; t.cancel()
         if not ok:
-            raise RuntimeError(f"{what}没有回应")
+            raise RuntimeError(f"{what} did not answer")
         return fut.result()
 
     async def call(self, client, goal, outer=None, seconds=15.0):
         h = await self.within(client.send_goal_async(goal), 5.0, "MoveIt ")
         if not h.accepted:
-            raise RuntimeError("MoveIt 没有接受请求")
+            raise RuntimeError("MoveIt did not accept the request")
         fut = h.get_result_async()
         if outer is not None:
             threading.Thread(target=self.stop_when_cancelled, args=(outer, fut), daemon=True).start()
@@ -135,10 +135,10 @@ class MoveToPoseNode(Node):
             q = GetPositionIK.Request(); k = q.ik_request
             k.group_name, k.ik_link_name, k.avoid_collisions, k.robot_state.is_diff = f"{arm}_arm", f"{arm}_palm", a, True
             k.pose_stamped.header.frame_id, k.pose_stamped.pose, k.timeout.nanosec = "world", pose_of(T), 150_000_000
-            return (await self.within(self.ik.call_async(q), 3.0, "逆运动学")).error_code.val == MoveItErrorCodes.SUCCESS
+            return (await self.within(self.ik.call_async(q), 3.0, "inverse kinematics")).error_code.val == MoveItErrorCodes.SUCCESS
         if await solve(avoid):
             return ""
-        return "终点会碰撞" if avoid and await solve(False) else "手臂够不到这个位姿"
+        return "the goal pose collides" if avoid and await solve(False) else "the arm cannot reach this pose"
 
     async def collides(self, names, x):
         """Checks the final trajectory itself, every ~2.5 degrees of joint motion, independently of the planner."""
@@ -150,43 +150,43 @@ class MoveToPoseNode(Node):
                 q.robot_state.joint_state.name, q.robot_state.joint_state.position = list(names), x[k].tolist()
                 todo.append(self.valid.call_async(q))
             for f in todo:
-                if not (await self.within(f, 3.0, "碰撞检查")).valid:
+                if not (await self.within(f, 3.0, "collision check")).valid:
                     return True
         return False
 
     async def explain(self, arm, T, m, scale, r):
         d = str(getattr(r.error_code, "message", "")) + str(getattr(r.error_code, "source", ""))
         if "CheckStartState" in d or r.error_code.val == MoveItErrorCodes.START_STATE_IN_COLLISION:
-            return "当前姿势就在碰撞中,请用 move_fast 或 move_straight 加 ignore_collisions 小心退开"
+            return "the current pose is already in collision; back out carefully with move_fast or move_straight and ignore_collisions"
         if m == "move_avoid":
-            return "没有找到能绕过去的路"
+            return "no path around the obstacles was found"
         free = (await self.call(self.plan, self.request(arm, T, m, scale, False))).result
         if free.error_code.val == MoveItErrorCodes.SUCCESS:
-            return "这条路线中途会碰撞,没有移动"
-        return "直线中途手臂够不到或要急转,请换 move_fast" if m == "move_straight" else "没有找到路线"
+            return "this path collides on the way; did not move"
+        return "on the straight line the arm cannot reach or would have to turn sharply; use move_fast" if m == "move_straight" else "no path found"
 
     async def run(self, gh):
         q, out = gh.request, MoveToPose.Result()
         if not self.busy.acquire(blocking=False):
-            gh.abort(); out.message = "上一个动作还没结束"; return out
+            gh.abort(); out.message = "the previous motion has not finished"; return out
         try:
             if q.arm not in ("right", "left"):
-                raise RuntimeError('arm 要填 "right" 或 "left"')
+                raise RuntimeError('arm must be "right" or "left"')
             if not self.plan.wait_for_server(5.0):
-                raise RuntimeError("MoveIt 没有运行")
+                raise RuntimeError("MoveIt is not running")
             if self.links is None:
                 import yaml
                 self.links = [f for f in yaml.safe_load(self.tf.all_frames_as_yaml()).keys()]
             o = q.target.pose.orientation
             if abs(o.x**2 + o.y**2 + o.z**2 + o.w**2 - 1) > 0.02:
-                raise RuntimeError("姿态四元数没有归一化")
+                raise RuntimeError("the orientation quaternion is not normalised")
             T = T_of(q.target.pose)
             if q.target.header.frame_id not in ("", "world"):
                 T = self.lookup("world", q.target.header.frame_id) @ T
             if q.tool == "flange":
                 T = T @ self.lookup(f"{q.arm}_flange", f"{q.arm}_palm")
             elif q.tool not in ("", "palm"):
-                raise RuntimeError('tool 要填 "palm" 或 "flange"')
+                raise RuntimeError('tool must be "palm" or "flange"')
             m = q.method or "move_avoid"
             vel = limits(q.max_velocity, DEFAULT_VELOCITY, HARD_VELOCITY, "max_velocity")
             acc = limits(q.max_acceleration, DEFAULT_ACCELERATION, HARD_ACCELERATION, "max_acceleration")
@@ -196,7 +196,7 @@ class MoveToPoseNode(Node):
             slow = min(1.0, 0.15 / sv) if m == "move_straight" else 1.0
             scale = (sv * slow, sa * slow**2)
             if m not in PLANNER:
-                raise RuntimeError(f"没有这种方法:{m}(可选 move_fast、move_straight、move_avoid)")
+                raise RuntimeError(f"unknown method: {m} (choose move_fast, move_straight or move_avoid)")
             check = m == "move_avoid" or not q.ignore_collisions
             gh.publish_feedback(MoveToPose.Feedback(stage="planning"))
             why = await self.reachable(q.arm, T, check)
@@ -217,7 +217,7 @@ class MoveToPoseNode(Node):
                     slow /= 4; scale = (sv * slow, sa * slow**2)
                     r = (await self.call(self.plan, self.request(q.arm, T, m, scale, check))).result
             if gh.is_cancel_requested:
-                gh.canceled(); out.message = "已取消"; return out
+                gh.canceled(); out.message = "cancelled"; return out
             if not ok(r):
                 gh.abort(); out.message = await self.explain(q.arm, T, m, scale, r); return out
             jt = r.planned_trajectory.joint_trajectory
@@ -226,7 +226,7 @@ class MoveToPoseNode(Node):
             t, x, v, c = retime([p.time_from_start.sec + p.time_from_start.nanosec * 1e-9 for p in jt.points], [p.positions for p in jt.points],
                                 vel, acc, hand=self.fk.get(q.arm), hand_speed=q.max_hand_speed, speedup=1 / slow)
             if check and await self.collides(jt.joint_names, x):
-                gh.abort(); out.message = "这条路线中途会碰撞,没有移动"; return out
+                gh.abort(); out.message = "this path collides on the way; did not move"; return out
             jt = JointTrajectory(header=jt.header, joint_names=jt.joint_names)
             for k in range(len(t)):
                 p = JointTrajectoryPoint(positions=x[k].tolist(), velocities=v[k].tolist(), accelerations=c[k].tolist())
@@ -234,15 +234,15 @@ class MoveToPoseNode(Node):
             r.planned_trajectory.joint_trajectory = jt
             out.trajectory, out.duration, out.planning_time = jt, float(t[-1]), time.monotonic() - t0
             if not q.plan_only and gh.is_cancel_requested:
-                gh.canceled(); out.message = "已取消"; return out
+                gh.canceled(); out.message = "cancelled"; return out
             if not q.plan_only:
                 gh.publish_feedback(MoveToPose.Feedback(stage="moving"))
                 x = await self.call(self.execute, ExecuteTrajectory.Goal(trajectory=r.planned_trajectory), gh, out.duration + 10)
                 if gh.is_cancel_requested:
-                    gh.canceled(); out.message = "已取消"; return out
+                    gh.canceled(); out.message = "cancelled"; return out
                 if x.result.error_code.val != MoveItErrorCodes.SUCCESS:
-                    raise RuntimeError("执行失败:" + ERR.get(x.result.error_code.val, "?"))
-            out.success, out.message = True, "只规划,没有移动" if q.plan_only else "到达"
+                    raise RuntimeError("execution failed: " + ERR.get(x.result.error_code.val, "?"))
+            out.success, out.message = True, "planned only, did not move" if q.plan_only else "arrived"
             gh.succeed()
         except Exception as ex:  # noqa: BLE001 - reported to the caller
             if gh.status in (GoalStatus.STATUS_EXECUTING, GoalStatus.STATUS_CANCELING):
