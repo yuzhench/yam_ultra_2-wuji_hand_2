@@ -1,7 +1,7 @@
 """Palm-up calibration of the mount angle between YAM joint 6 and the Wuji hand, in the browser.
 
   python calibrate_app.py                              simulation, no hardware (default)
-  python calibrate_app.py --real --channel can0        real arm, angles are only read: the motors stay without power,
+  python calibrate_app.py --real --channel can_right   real arm, angles are only read: the motors stay without power,
                                                        turn the wrist by hand
   python calibrate_app.py --real --powered             real arm in zero gravity; powered once the button is pressed
 
@@ -90,10 +90,11 @@ def main():
     ap.add_argument("--side", choices=["right", "left"], default="right")
     ap.add_argument("--real", action="store_true", help="use the real arm instead of the simulation")
     ap.add_argument("--powered", action="store_true", help="with --real: zero-gravity mode, the motors carry the arm")
-    ap.add_argument("--channel", default="can0")
+    ap.add_argument("--channel", default=None, help="default: can_right or can_left from the side (fixed names by adapter serial, see udev/)")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8090)
     a = ap.parse_args()
+    a.channel = a.channel or f"can_{a.side}"
 
     server = viser.ViserServer(host=a.host, port=a.port, verbose=False)
     server.scene.set_up_direction("+z")

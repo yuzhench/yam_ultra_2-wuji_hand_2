@@ -30,11 +30,24 @@ ln -s ~/yam_ultra_2-wuji_hand_2/yam_wuji ~/yam_wuji
 cp ~/yam_ws/ros_env.sh ~/yam_ws/cyclonedds.xml ~/
 ```
 
+Give each arm's USB-CAN adapter a fixed name. Linux names CAN adapters `can0`, `can1`, ... in the order they appear
+(plug order, probe order at boot), so after a re-plug or a reboot the two arms can swap names. The udev rules in
+[`yam_wuji/udev/`](yam_wuji/udev) name each adapter by its USB serial number instead (`can_right`, `can_left`) and
+bring it up at 1 Mbit/s. Put your own adapters' serial numbers in `70-yam-can-names.rules` first:
+
+```bash
+udevadm info -q property -p /sys/class/net/can0 | grep ID_SERIAL_SHORT     # once for each adapter
+sudo cp ~/yam_wuji/udev/*.rules /etc/udev/rules.d/ && sudo udevadm control --reload
+# then unplug and re-plug the adapters (or reboot): ip -br link shows can_right and can_left
+```
+
+The name follows the adapter, not the USB port: keep each adapter on its own arm's CAN cable (label them).
+
 Requirements:
 - The official [i2rt](https://github.com/i2rt-robotics/i2rt) (arm driver and model) and `wuji-sdk` (hand)
 - ROS 2 Jazzy + MoveIt 2 (OMPL, Pilz, ros2_control mock hardware), CycloneDDS
 - Python packages: `numpy<2`, `scipy<1.16`, `mujoco`, `viser`, `trimesh`, `python-can`, `opencv-python`, `pyrealsense2`
-- The arm on `can0` through a CANable (gs_usb) at 1 Mbit/s; the hands over Ethernet on `192.168.1.0/24` (right hand .111, left hand .110)
+- Each arm on its own CANable (gs_usb) at 1 Mbit/s, named `can_right` / `can_left` (see above); the hands over Ethernet on `192.168.1.0/24` (right hand .111, left hand .110)
 
 Then generate the robot model (the meshes are exported from i2rt and `yam_wuji/assets` and are not in the repository):
 
@@ -47,7 +60,7 @@ bash ~/yam_ws/restart_demo.sh          # MoveIt in simulation
 
 - Used on the real hardware: reading joint angles, mount-angle calibration (right hand 180°, cross-checked with the wrist IMU), simple moves from the joint control page.
 - **Slight sag after arriving**: the end effector's mass (1.2 kg) and centre of mass are estimates, not measured yet; being worked on. The centre of mass in the gravity model already follows the fingers.
-- Only one arm (right) and one hand have been connected; the left hand's mount angle is not calibrated; the distance between the arms is assumed to be 0.60 m until hand-eye calibration.
+- Both arms and both hands are connected. The left hand's mount angle is calibrated palm-up by eye (-150°); the distance between the arms is assumed to be 0.60 m until hand-eye calibration.
 - The three MoveIt motions and continuous following have only been tested in simulation.
 
 ## License

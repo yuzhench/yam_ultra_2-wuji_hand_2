@@ -178,11 +178,11 @@ class SimHand:
 class Driver(threading.Thread):
     """arm_state / hand_state: off, holding, moving, fault. message: why something stopped, in words for the user."""
 
-    def __init__(self, side="right", channel="can0", sim=False, limits=None, q0=None, fingers=None, follow_com=True):
+    def __init__(self, side="right", channel=None, sim=False, limits=None, q0=None, fingers=None, follow_com=True):
         """fingers: callable giving the 20 measured finger angles (rad), or None while unknown; without it the commanded
         angles are used. follow_com: move the end effector's centre of mass in the gravity model with the fingers."""
         super().__init__(daemon=True, name="driver")
-        self.side, self.channel, self.sim, self.limits, self.q0 = side, channel, sim, np.asarray(limits, float), q0
+        self.side, self.channel, self.sim, self.limits, self.q0 = side, channel or f"can_{side}", sim, np.asarray(limits, float), q0
         self.fingers, self.follow_com = fingers, follow_com
         self.lock = threading.RLock()
         self.arm = self.hand = None

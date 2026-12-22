@@ -1,7 +1,7 @@
 """Live view of the arm and the hand: current pose in 3-D plus every joint angle. It only reads, it never moves anything.
 
-  python live_view.py                         right side: arm on can0 + right hand
-  python live_view.py --sides right left      both sides (left arm on can1)
+  python live_view.py                         right side: arm on can_right + right hand
+  python live_view.py --sides right left      both sides (left arm on can_left)
   python live_view.py --demo                  made-up motion, no hardware
 
 Open http://localhost:8091 (from another computer: ssh -L 8091:localhost:8091 <user>@<nuc>).
@@ -221,8 +221,8 @@ def hand_html(src, lim):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sides", nargs="+", choices=["right", "left"], default=["right"])
-    ap.add_argument("--can-right", default="can0")
-    ap.add_argument("--can-left", default="can1")
+    ap.add_argument("--can-right", default="can_right")
+    ap.add_argument("--can-left", default="can_left")
     ap.add_argument("--spacing", type=float, default=0.6, help="distance between the two arm bases, for drawing only (m)")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--host", default="127.0.0.1")

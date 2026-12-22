@@ -1,0 +1,2 @@
+# YAM arm USB-CAN adapter (candleLight, gs_usb): bring every canX up at 1 Mbit/s when it is plugged in or at boot.
+ACTION=="add", SUBSYSTEM=="net", KERNEL=="can*", RUN+="/sbin/ip link set $name type can bitrate 1000000", RUN+="/sbin/ip link set $name up"

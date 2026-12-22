@@ -17,7 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--role", choices=["wrist_right", "wrist_left", "fixed_1", "fixed_2"], default="wrist_right")
 ap.add_argument("--real", action="store_true")
 ap.add_argument("--serial", help="RealSense serial number, needed when several cameras are connected")
-ap.add_argument("--channel", default="can0")
+ap.add_argument("--channel", default=None, help="default: can_right or can_left from the side (fixed names by adapter serial, see udev/)")
 ap.add_argument("--side", choices=["right", "left"], default=None, help="which arm moves (default: from the role, else right)")
 ap.add_argument("--host", default="127.0.0.1")
 ap.add_argument("--port", type=int, default=8093)
@@ -38,6 +38,7 @@ from calibrate_app import RealArm, Scene  # noqa: E402
 from live_view import ArmReader  # noqa: E402
 
 SIDE = a.side or ("left" if a.role.endswith("left") else "right")
+a.channel = a.channel or f"can_{SIDE}"
 IN_HAND = io.in_hand(a.role)
 GATE = {"BOARD": "corners seen", "PNP": "single-frame pose", "CAM": "image still", "TRK": "arm still", "NEW": "different from earlier poses"}
 WARN = {"The rotations": "⚠ Almost all rotations are about the same axis: **the result cannot be trusted**. Add poses tilted in other directions.",

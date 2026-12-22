@@ -1,0 +1,6 @@
+# Fixed names for the YAM arms USB-CAN adapters (CANable 2.5), chosen by each adapter serial number (2026-12-21).
+# The kernel names CAN adapters can0, can1, ... in the order they appear (plug order, probe order at boot), so those
+# names can swap between the arms; these cannot. 90-yam-can.rules then sets 1 Mbit/s and brings the interface up.
+# Replacing an adapter: put the new serial here (udevadm info -q property -p /sys/class/net/<if> | grep SERIAL_SHORT).
+SUBSYSTEM=="net", ACTION=="add", KERNEL=="can*", ATTRS{serial}=="206D378145465006", NAME="can_right"
+SUBSYSTEM=="net", ACTION=="add", KERNEL=="can*", ATTRS{serial}=="205234A458455017", NAME="can_left"

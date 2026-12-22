@@ -28,7 +28,7 @@ from i2rt.robots.utils import ArmType, GripperType
 
 theta = g.load_theta("right")                 # raises if there is no calibration from the real arm
 mass, inertia = g.ee_parameters("right", theta)
-robot = get_yam_robot(channel="can0", arm_type=ArmType.YAM_ULTRA_2, gripper_type=GripperType.NO_GRIPPER,
+robot = get_yam_robot(channel="can_right", arm_type=ArmType.YAM_ULTRA_2, gripper_type=GripperType.NO_GRIPPER,
                       ee_mass=mass, ee_inertia=inertia)
 T = g.T_flange_hand(theta)                    # joint 6 frame -> the hand's URDF root frame
 ```

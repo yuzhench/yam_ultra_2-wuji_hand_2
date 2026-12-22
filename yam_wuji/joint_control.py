@@ -1,6 +1,6 @@
 """Move every joint of one arm and its hand from the browser: set a target, look at it, press the button, then it moves.
 
-  ~/yam_wuji/joint_control.sh               real arm on can0 + right hand; nothing has power until the buttons are pressed
+  ~/yam_wuji/joint_control.sh               real arm on can_right + right hand; nothing has power until the buttons are pressed
   ~/yam_wuji/joint_control.sh --sim         simulated motors
   ... --fixed-com                           gravity compensation uses the open hand's centre of mass whatever the fingers do
 
@@ -115,12 +115,13 @@ CSS = """<style>.jc{font:13px/1.5 system-ui,sans-serif;padding:0 10px}.jc table{
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--side", choices=["right", "left"], default="right")
-    ap.add_argument("--channel", default="can0")
+    ap.add_argument("--channel", default=None, help="default: can_right or can_left from the side (fixed names by adapter serial, see udev/)")
     ap.add_argument("--sim", action="store_true")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8092)
     ap.add_argument("--fixed-com", action="store_true", help="the end effector's centre of mass stays where it is with the hand open")
     a = ap.parse_args()
+    a.channel = a.channel or f"can_{a.side}"
     zh = "right" if a.side == "right" else "left"
 
     lock = None if a.sim else can_lock.claim(a.channel)            # noqa: F841 - kept until the program ends
